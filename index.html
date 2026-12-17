@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Beat Grid — Drum Machine</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+	<h1>Beat<span>Grid</span></h1>
+
+	<button id="play" title="Play / Stop (Space)">▶ Play</button>
+
+	<div class="group">
+		<label for="bpm">BPM</label>
+		<button class="btn sq" id="bpmDown" title="−1 BPM">−</button>
+		<input id="bpm" type="number" min="30" max="300" step="1" value="100" />
+		<button class="btn sq" id="bpmUp" title="+1 BPM">+</button>
+		<input id="bpmSlider" type="range" min="30" max="300" step="1" value="100" aria-label="BPM slider" />
+	</div>
+
+	<div class="group">
+		<label for="vol">Vol</label>
+		<input id="vol" type="range" min="0" max="100" value="80" />
+	</div>
+
+	<span id="pos">Stopped</span>
+	<span class="spacer"></span>
+
+	<div class="group">
+		<button class="btn" id="addBar">+ Add bar</button>
+		<button class="btn danger" id="clearSong">Clear song</button>
+	</div>
+</header>
+
+<main id="main">
+	<p class="hint">Click or drag across cells to paint hits · click an instrument name to hear it · Space = play/stop · Steps per bar: 4 = quarter notes, 8 = eighths, 12 = eighth-note triplets, 16 = sixteenths</p>
+	<div id="bars"></div>
+	<button class="btn add-bar" id="addBar2">+ Add bar</button>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
